@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="weather-app">
+    <section class="card" aria-labelledby="page-title">
+      <h1 id="page-title">Local Weather</h1>
+      <p class="instructions">Enter a U.S. ZIP code to see the current weather.</p>
+
+      <form id="weather-form" novalidate>
+        <label for="zip-code">ZIP Code</label>
+        <input
+          id="zip-code"
+          name="zip-code"
+          type="text"
+          inputmode="numeric"
+          autocomplete="postal-code"
+          maxlength="5"
+          placeholder="e.g. 48104"
+          aria-describedby="message"
+          required
+        >
+        <button id="weather-button" type="submit">Get Weather</button>
+      </form>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section id="weather-result" class="weather-result" hidden aria-live="polite">
+        <h2 id="location-name"></h2>
+        <div class="temperature-row">
+          <span id="weather-icon" class="weather-icon" aria-hidden="true">☀️</span>
+          <span id="temperature" class="temperature"></span>
+        </div>
+        <p id="condition" class="condition"></p>
+
+        <dl class="details">
+          <div>
+            <dt>Feels like</dt>
+            <dd id="feels-like"></dd>
+          </div>
+          <div>
+            <dt>Humidity</dt>
+            <dd id="humidity"></dd>
+          </div>
+          <div>
+            <dt>Wind</dt>
+            <dd id="wind"></dd>
+          </div>
+        </dl>
+
+        <button id="reset-button" class="secondary-button" type="button">
+          Check Another ZIP Code
+        </button>
+      </section>
+
+      <footer class="attribution">
+        Weather data by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
